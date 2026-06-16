@@ -1,0 +1,73 @@
+/* src/styles/global.css */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --forest: #0f4c35;
+  --forest-light: #1a6b4a;
+  --sage: #6a9b7e;
+  --mint: #c8e6c9;
+  --cream: #faf7f2;
+  --warm-white: #fff9f2;
+  --amber: #f5a623;
+  --amber-light: #fde8b7;
+  --red: #c0392b;
+  --red-light: #fadbd8;
+  --blue: #2e86de;
+  --blue-light: #d6eaff;
+  --ink: #1a1a2e;
+  --ink-60: #4a4a6a;
+  --ink-30: #9a9ab0;
+  --border: #e8e3db;
+  --shadow-sm: 0 1px 3px rgba(15,76,53,0.08);
+  --shadow-md: 0 4px 16px rgba(15,76,53,0.12);
+  --shadow-lg: 0 8px 32px rgba(15,76,53,0.16);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', serif;
+  line-height: 1.2;
+}
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+
+.app-layout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 3px; }
+
+/* Status colors */
+.status-accessible { color: var(--forest); background: var(--mint); }
+.status-partial { color: #7d5a00; background: var(--amber-light); }
+.status-not_accessible { color: var(--red); background: var(--red-light); }
+.status-unknown { color: var(--ink-60); background: #eee; }
+
+/* Leaflet overrides */
+.leaflet-container { background: #e8f0e4 !important; }
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--border);
+}
+.leaflet-popup-tip { background: white !important; }
